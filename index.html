@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 統測倒數加油站</title>
+    <style>
+        /* 這裡可以調整網頁外觀 */
+        body {
+            font-family: 'Microsoft JhengHei', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+            color: #333;
+            text-align: center;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 80%;
+        }
+        h1 { font-size: 1.5rem; color: #555; }
+        .days {
+            font-size: 5rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            margin: 10px 0;
+        }
+        .quote-box {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            font-style: italic;
+            color: #666;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>距離 2026 統測還有</h1>
+        <div class="days" id="countdown">--</div>
+        <p>天</p>
+
+        <div class="quote-box">
+            <p id="quote">「載入中，請稍候...」</p>
+        </div>
+    </div>
+
+    <script>
+        // 1. 設定統測日期 (暫定 2026/04/25，你可以根據公告修改)
+        const targetDate = new Date('2026-04-25T00:00:00').getTime();
+
+        // 2. 激勵語錄清單
+        const quotes = [
+            "現在的努力，是為了讓未來的你有更多選擇。",
+            "不要因為走得慢而焦慮，只要你沒有停下腳步。",
+            "夢想不會逃走，逃走的往往是自己。",
+            "把汗水變成珍珠，把努力變成勇氣。",
+            "今天的辛苦，是明天成功的墊腳石。",
+            "相信自己，你遠比想像中更強大！",
+            "專注於當下，每一分努力都有意義。",
+            "成千上萬次的練習，只為了這場完美的演繹。",
+            "熬過這段黑暗，你就能看見最燦爛的黎明。",
+            "既然選擇了遠方，便只顧風雨兼程。",
+            "努力不一定會成功，但放棄一定會失敗。",
+            "現在流的汗，是以後得獎時流的淚。",
+            "所有的偉大，都源於一個勇敢的開始。",
+            "不要去想結果，專注於解決眼前的每一道題。",
+            "你的才華值得被看見，請再堅持一下。",
+            "備考的路很孤單，但終點的風景很美。",
+            "每一刻的積累，都是在為最後的爆發蓄力。",
+            "哪怕只有 1% 的希望，也要付出 100% 的努力。",
+            "學習是辛苦的，但如果不學，生活會更辛苦。",
+            "把你的優秀變成一種習慣。",
+            "今天比昨天進步一點點，就是了不起的成就。",
+            "不要讓未來的你，討厭現在不努力的自己。",
+            "所有的驚豔，都來自於長久的默默付出。",
+            "心之所向，素履以往；生如逆旅，一葦以航。",
+            "乾坤未定，你我皆是黑馬！",
+            "這張考卷，是你對過去三年努力的最好交代。",
+            "暫時的挫折不是失敗，而是成功的練習曲。",
+            "世界會給有目標的人讓路。",
+            "穩住心態，你就已經贏了一半。",
+            "最後一里路，讓我們一起堅持到最後！"
+        ];
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            // 計算天數
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            
+            // 更新畫面
+            if (distance < 0) {
+                document.getElementById("countdown").innerHTML = "0";
+                document.getElementById("quote").innerHTML = "上場吧！發揮你的實力！";
+            } else {
+                document.getElementById("countdown").innerHTML = days;
+                
+                // 根據日期顯示語錄 (用天數取餘數來輪播)
+                const quoteIndex = days % quotes.length;
+                document.getElementById("quote").innerHTML = quotes[quoteIndex];
+            }
+        }
+
+        // 執行更新
+        updateCountdown();
+    </script>
+</body>
+</html>
